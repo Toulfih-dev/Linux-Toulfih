@@ -1,0 +1,46 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# ==========================================
+# Linux Toulfih - External Launcher
+# ==========================================
+# This launcher runs in Termux.
+# It starts Termux:X11 (if needed), then enters Debian.
+# ==========================================
+
+# Colors
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+CYAN='\033[0;36m'
+NC='\033[0m'
+
+# Check if user wants GUI
+if [ "$1" == "gui" ] || [ "$1" == "xfcf" ]; then
+    echo -e "${GREEN}[+] Starting Linux Toulfih GUI...${NC}"
+    
+    # Check if termux-x11 is installed
+    if ! command -v termux-x11 &> /dev/null; then
+        echo -e "${RED}[!] Termux:X11 is not installed.${NC}"
+        echo -e "${YELLOW}[!] Please install it from F-Droid:${NC}"
+        echo -e "${CYAN}    https://f-droid.org/en/packages/com.termux.x11/${NC}"
+        exit 1
+    fi
+    
+    # Start Termux:X11 if not running
+    if ! pgrep -f "termux-x11" &> /dev/null; then
+        echo -e "${CYAN}[+] Starting Termux:X11...${NC}"
+        termux-x11 :0 -ac &
+        sleep 2
+    fi
+    
+    # Enter Debian and run toulfih gui
+    echo -e "${CYAN}[+] Entering Debian...${NC}"
+    proot-distro login debian --shared-tmp -- bash -c "
+        export DISPLAY=:0
+        export XDG_RUNTIME_DIR=/tmp
+        toulfih gui
+    "
+else
+    # No argument: enter terminal
+    echo -e "${GREEN}[+] Entering Linux Toulfih terminal...${NC}"
+    proot-distro login debian --shared-tmp -- toulfih
+fi
