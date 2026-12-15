@@ -15,23 +15,22 @@ A lightweight Debian-based Linux distribution designed for Android devices, runn
 - Termux:X11 (from F-Droid)
 
 ## Installation
-1. Install Termux and Termux:X11.
-2. Run in Termux:
-   pkg update && pkg install -y wget curl tar zstd proot-distro
-3. Download RootFS:
-   wget https://github.com/Toulfih-dev/Linux-Toulfih/releases/download/v1.0/Linux-Toulfih-1.0-arm64.tar.zst
-4. Extract:
-   mkdir -p $PREFIX/var/lib/proot-distro/containers/debian/rootfs
-   tar --zstd -xvf Linux-Toulfih-1.0-arm64.tar.zst -C $PREFIX/var/lib/proot-distro/containers/debian/rootfs --strip-components=1
-5. Enter terminal:
-   proot-distro login debian --shared-tmp -- toulfih
-6. Start GUI:
-   termux-x11 :0 -ac &
-   proot-distro login debian --shared-tmp -- bash -c "export DISPLAY=:0; export XDG_RUNTIME_DIR=/tmp; toulfih gui"
+1. Install Termux and Termux:X11 from F-Droid.
+2. Open Termux and run this single command:
+
+   curl -sL https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/install.sh | bash
+
+3. After installation, start the terminal:
+
+   toulfih
+
+4. To start the GUI:
+
+   toulfih xfcf
 
 ## Usage
 - toulfih -> Terminal
-- toulfih gui -> XFCE desktop
+- toulfih xfcf -> XFCE desktop
 - toulfih info -> System info
 - toulfih check -> Environment check
 
