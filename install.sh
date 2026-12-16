@@ -1,8 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # ==========================================
-# Linux Toulfih - Installer v3.1
+# Linux Toulfih - Installer v3.2
 # ==========================================
-# One-command installer with aria2, resume, and SHA-256 (using jq).
+# One-command installer with aria2, resume, SHA-256 (jq), and auto-launcher extraction.
 # ==========================================
 
 # Colors
@@ -21,7 +21,7 @@ LAUNCHER_SRC="$PREFIX/share/toulfih/launcher/toulfih"
 LAUNCHER_DEST="$PREFIX/bin/toulfih"
 RELEASE_API="https://api.github.com/repos/Toulfih-dev/Linux-Toulfih/releases/tags/v1.0"
 
-echo -e "${GREEN}=== Linux Toulfih Installer v3.1 ===${NC}"
+echo -e "${GREEN}=== Linux Toulfih Installer v3.2 ===${NC}"
 
 # 1. Install required packages
 echo -e "${CYAN}[+] Checking and installing dependencies...${NC}"
@@ -97,14 +97,25 @@ fi
 
 # 4. Install launcher
 echo -e "${CYAN}[+] Installing launcher...${NC}"
-if [ -f "$LAUNCHER_SRC" ]; then
-    cp "$LAUNCHER_SRC" "$LAUNCHER_DEST"
-    chmod +x "$LAUNCHER_DEST"
-    echo -e "${GREEN}[+] Launcher installed to $LAUNCHER_DEST.${NC}"
-else
-    echo -e "${YELLOW}[!] Launcher not found at $LAUNCHER_SRC.${NC}"
-    echo -e "${YELLOW}[!] Please make sure the launcher is in the repository.${NC}"
+
+# 4a. If launcher is not in $LAUNCHER_SRC, extract it from RootFS
+if [ ! -f "$LAUNCHER_SRC" ]; then
+    echo -e "${YELLOW}[!] Launcher not found in $LAUNCHER_SRC. Extracting from RootFS...${NC}"
+    if [ -f "$ROOTFS_DIR/usr/local/bin/toulfih" ]; then
+        mkdir -p "$(dirname "$LAUNCHER_SRC")"
+        cp "$ROOTFS_DIR/usr/local/bin/toulfih" "$LAUNCHER_SRC"
+        chmod +x "$LAUNCHER_SRC"
+        echo -e "${GREEN}[+] Launcher extracted from RootFS.${NC}"
+    else
+        echo -e "${RED}[!] Launcher not found in RootFS either.${NC}"
+        exit 1
+    fi
 fi
+
+# 4b. Copy launcher to $PREFIX/bin/
+cp "$LAUNCHER_SRC" "$LAUNCHER_DEST"
+chmod +x "$LAUNCHER_DEST"
+echo -e "${GREEN}[+] Launcher installed to $LAUNCHER_DEST.${NC}"
 
 # 5. Check for Termux:X11
 echo -e "${CYAN}[+] Checking for Termux:X11...${NC}"
