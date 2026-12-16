@@ -1,8 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # ==========================================
-# Linux Toulfih - Installer v2.0
+# Linux Toulfih - Installer v3.0
 # ==========================================
-# One-command installer for Linux Toulfih.
+# One-command installer with aria2, resume, and SHA-256.
 # ==========================================
 
 # Colors
@@ -16,15 +16,17 @@ NC='\033[0m'
 ROOTFS_URL="https://github.com/Toulfih-dev/Linux-Toulfih/releases/download/v1.0/Linux-Toulfih-1.0-arm64.tar.zst"
 ROOTFS_DIR="$PREFIX/var/lib/proot-distro/containers/debian/rootfs"
 TMP_DIR="$PREFIX/tmp/toulfih-install"
+ROOTFS_FILE="$TMP_DIR/rootfs.tar.zst"
 LAUNCHER_SRC="$PREFIX/share/toulfih/launcher/toulfih"
 LAUNCHER_DEST="$PREFIX/bin/toulfih"
+RELEASE_API="https://api.github.com/repos/Toulfih-dev/Linux-Toulfih/releases/tags/v1.0"
 
-echo -e "${GREEN}=== Linux Toulfih Installer v2.0 ===${NC}"
+echo -e "${GREEN}=== Linux Toulfih Installer v3.0 ===${NC}"
 
 # 1. Install required packages
 echo -e "${CYAN}[+] Checking and installing dependencies...${NC}"
 pkg update -y > /dev/null 2>&1
-pkg install -y curl tar zstd proot-distro > /dev/null 2>&1
+pkg install -y aria2 curl tar zstd proot-distro > /dev/null 2>&1
 if [ $? -ne 0 ]; then
     echo -e "${RED}[!] Failed to install dependencies.${NC}"
     exit 1
@@ -38,26 +40,58 @@ mkdir -p "$TMP_DIR"
 if [ -d "$ROOTFS_DIR" ]; then
     echo -e "${YELLOW}[!] RootFS already exists. Skipping download.${NC}"
 else
-    echo -e "${CYAN}[+] Downloading RootFS (668 MB)...${NC}"
-    echo -e "${CYAN}    This may take a while.${NC}"
-    
-    if ! curl -L -o "$TMP_DIR/rootfs.tar.zst" "$ROOTFS_URL"; then
-        echo -e "${RED}[!] Failed to download RootFS.${NC}"
-        rm -rf "$TMP_DIR"
+    echo -e "${CYAN}[+] Downloading RootFS (668 MB) with aria2...${NC}"
+    echo -e "${CYAN}    Multi-connection download. Supports resume on interruption.${NC}"
+
+    # 3a. Fetch expected SHA-256 from GitHub API (optional)
+    EXPECTED_SHA=$(curl -sL "$RELEASE_API" | grep -A 5 '"name": "Linux-Toulfih-1.0-arm64.tar.zst"' | grep '"digest"' | sed 's/.*"sha256:\([^"]*\)".*/\1/')
+    if [ -n "$EXPECTED_SHA" ]; then
+        echo -e "${GREEN}[+] Expected SHA-256: $EXPECTED_SHA${NC}"
+        CHECKSUM_ARG="--checksum=sha-256=$EXPECTED_SHA"
+    else
+        echo -e "${YELLOW}[!] Could not fetch SHA-256 from GitHub API. Skipping checksum verification.${NC}"
+        CHECKSUM_ARG=""
+    fi
+
+    # 3b. Run aria2c
+    aria2c \
+        --max-connection-per-server=8 \
+        --split=8 \
+        --min-split-size=1M \
+        --continue=true \
+        --auto-save-interval=1 \
+        --max-tries=0 \
+        --retry-wait=5 \
+        --connect-timeout=30 \
+        --timeout=60 \
+        --file-allocation=none \
+        --auto-file-renaming=false \
+        --allow-overwrite=true \
+        --dir="$TMP_DIR" \
+        --out="rootfs.tar.zst" \
+        $CHECKSUM_ARG \
+        "$ROOTFS_URL"
+
+    ARIA_EXIT=$?
+    if [ $ARIA_EXIT -ne 0 ]; then
+        echo -e "${RED}[!] aria2c failed with exit code $ARIA_EXIT.${NC}"
+        echo -e "${YELLOW}[!] The partial file and .aria2 control file are kept in:${NC}"
+        echo -e "${CYAN}    $TMP_DIR${NC}"
+        echo -e "${YELLOW}[!] Re-run the installer to resume the download.${NC}"
         exit 1
     fi
-    
+
     echo -e "${CYAN}[+] Extracting RootFS...${NC}"
     mkdir -p "$ROOTFS_DIR"
-    tar --zstd -xvf "$TMP_DIR/rootfs.tar.zst" -C "$ROOTFS_DIR" --strip-components=1
-    
+    tar --zstd -xvf "$ROOTFS_FILE" -C "$ROOTFS_DIR" --strip-components=1
+
     if [ $? -ne 0 ]; then
         echo -e "${RED}[!] Failed to extract RootFS.${NC}"
         rm -rf "$TMP_DIR"
         exit 1
     fi
-    
-    rm -f "$TMP_DIR/rootfs.tar.zst"
+
+    rm -f "$ROOTFS_FILE" "$ROOTFS_FILE.aria2"
     echo -e "${GREEN}[+] RootFS extracted successfully.${NC}"
 fi
 
@@ -80,7 +114,7 @@ if ! command -v termux-x11 &> /dev/null; then
     echo -e "${CYAN}    https://f-droid.org/en/packages/com.termux.x11/${NC}"
 fi
 
-# 6. Cleanup
+# 6. Cleanup (only on success)
 rm -rf "$TMP_DIR"
 
 # 7. Success message
