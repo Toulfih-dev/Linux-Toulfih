@@ -1,8 +1,9 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # ==========================================
-# Linux Toulfih - Installer v3.2
+# Linux Toulfih - Installer v3.3
 # ==========================================
-# One-command installer with aria2, resume, SHA-256 (jq), and auto-launcher extraction.
+# One-command installer with aria2, resume, SHA-256 (jq),
+# and external launcher download from GitHub.
 # ==========================================
 
 # Colors
@@ -17,11 +18,11 @@ ROOTFS_URL="https://github.com/Toulfih-dev/Linux-Toulfih/releases/download/v1.0/
 ROOTFS_DIR="$PREFIX/var/lib/proot-distro/containers/debian/rootfs"
 TMP_DIR="$PREFIX/tmp/toulfih-install"
 ROOTFS_FILE="$TMP_DIR/rootfs.tar.zst"
-LAUNCHER_SRC="$PREFIX/share/toulfih/launcher/toulfih"
+LAUNCHER_URL="https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/launcher"
 LAUNCHER_DEST="$PREFIX/bin/toulfih"
 RELEASE_API="https://api.github.com/repos/Toulfih-dev/Linux-Toulfih/releases/tags/v1.0"
 
-echo -e "${GREEN}=== Linux Toulfih Installer v3.2 ===${NC}"
+echo -e "${GREEN}=== Linux Toulfih Installer v3.3 ===${NC}"
 
 # 1. Install required packages
 echo -e "${CYAN}[+] Checking and installing dependencies...${NC}"
@@ -36,24 +37,22 @@ echo -e "${GREEN}[+] Dependencies installed.${NC}"
 # 2. Create temporary directory
 mkdir -p "$TMP_DIR"
 
-# 3. Check if RootFS already exists
+# 3. Download and extract RootFS
 if [ -d "$ROOTFS_DIR" ]; then
     echo -e "${YELLOW}[!] RootFS already exists. Skipping download.${NC}"
 else
     echo -e "${CYAN}[+] Downloading RootFS (668 MB) with aria2...${NC}"
     echo -e "${CYAN}    Multi-connection download. Supports resume on interruption.${NC}"
 
-    # 3a. Fetch expected SHA-256 from GitHub API using jq
     EXPECTED_SHA=$(curl -sL "$RELEASE_API" | jq -r '.assets[] | select(.name=="Linux-Toulfih-1.0-arm64.tar.zst") | .digest' | sed 's/^sha256://')
     if [ -n "$EXPECTED_SHA" ]; then
         echo -e "${GREEN}[+] Expected SHA-256: $EXPECTED_SHA${NC}"
         CHECKSUM_ARG="--checksum=sha-256=$EXPECTED_SHA"
     else
-        echo -e "${YELLOW}[!] Could not fetch SHA-256 from GitHub API. Skipping checksum verification.${NC}"
+        echo -e "${YELLOW}[!] Could not fetch SHA-256. Skipping checksum verification.${NC}"
         CHECKSUM_ARG=""
     fi
 
-    # 3b. Run aria2c
     aria2c \
         --max-connection-per-server=8 \
         --split=8 \
@@ -95,27 +94,15 @@ else
     echo -e "${GREEN}[+] RootFS extracted successfully.${NC}"
 fi
 
-# 4. Install launcher
-echo -e "${CYAN}[+] Installing launcher...${NC}"
-
-# 4a. If launcher is not in $LAUNCHER_SRC, extract it from RootFS
-if [ ! -f "$LAUNCHER_SRC" ]; then
-    echo -e "${YELLOW}[!] Launcher not found in $LAUNCHER_SRC. Extracting from RootFS...${NC}"
-    if [ -f "$ROOTFS_DIR/usr/local/bin/toulfih" ]; then
-        mkdir -p "$(dirname "$LAUNCHER_SRC")"
-        cp "$ROOTFS_DIR/usr/local/bin/toulfih" "$LAUNCHER_SRC"
-        chmod +x "$LAUNCHER_SRC"
-        echo -e "${GREEN}[+] Launcher extracted from RootFS.${NC}"
-    else
-        echo -e "${RED}[!] Launcher not found in RootFS either.${NC}"
-        exit 1
-    fi
+# 4. Download and install external launcher from GitHub
+echo -e "${CYAN}[+] Downloading external launcher from GitHub...${NC}"
+if curl -sL "$LAUNCHER_URL" -o "$LAUNCHER_DEST"; then
+    chmod +x "$LAUNCHER_DEST"
+    echo -e "${GREEN}[+] Launcher installed to $LAUNCHER_DEST.${NC}"
+else
+    echo -e "${RED}[!] Failed to download launcher.${NC}"
+    exit 1
 fi
-
-# 4b. Copy launcher to $PREFIX/bin/
-cp "$LAUNCHER_SRC" "$LAUNCHER_DEST"
-chmod +x "$LAUNCHER_DEST"
-echo -e "${GREEN}[+] Launcher installed to $LAUNCHER_DEST.${NC}"
 
 # 5. Check for Termux:X11
 echo -e "${CYAN}[+] Checking for Termux:X11...${NC}"
@@ -125,7 +112,7 @@ if ! command -v termux-x11 &> /dev/null; then
     echo -e "${CYAN}    https://f-droid.org/en/packages/com.termux.x11/${NC}"
 fi
 
-# 6. Cleanup (only on success)
+# 6. Cleanup
 rm -rf "$TMP_DIR"
 
 # 7. Success message
