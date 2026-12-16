@@ -1,8 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # ==========================================
-# Linux Toulfih - Installer v3.0
+# Linux Toulfih - Installer v3.1
 # ==========================================
-# One-command installer with aria2, resume, and SHA-256.
+# One-command installer with aria2, resume, and SHA-256 (using jq).
 # ==========================================
 
 # Colors
@@ -21,12 +21,12 @@ LAUNCHER_SRC="$PREFIX/share/toulfih/launcher/toulfih"
 LAUNCHER_DEST="$PREFIX/bin/toulfih"
 RELEASE_API="https://api.github.com/repos/Toulfih-dev/Linux-Toulfih/releases/tags/v1.0"
 
-echo -e "${GREEN}=== Linux Toulfih Installer v3.0 ===${NC}"
+echo -e "${GREEN}=== Linux Toulfih Installer v3.1 ===${NC}"
 
 # 1. Install required packages
 echo -e "${CYAN}[+] Checking and installing dependencies...${NC}"
 pkg update -y > /dev/null 2>&1
-pkg install -y aria2 curl tar zstd proot-distro > /dev/null 2>&1
+pkg install -y aria2 curl tar zstd proot-distro jq > /dev/null 2>&1
 if [ $? -ne 0 ]; then
     echo -e "${RED}[!] Failed to install dependencies.${NC}"
     exit 1
@@ -43,8 +43,8 @@ else
     echo -e "${CYAN}[+] Downloading RootFS (668 MB) with aria2...${NC}"
     echo -e "${CYAN}    Multi-connection download. Supports resume on interruption.${NC}"
 
-    # 3a. Fetch expected SHA-256 from GitHub API (optional)
-    EXPECTED_SHA=$(curl -sL "$RELEASE_API" | grep -A 5 '"name": "Linux-Toulfih-1.0-arm64.tar.zst"' | grep '"digest"' | sed 's/.*"sha256:\([^"]*\)".*/\1/')
+    # 3a. Fetch expected SHA-256 from GitHub API using jq
+    EXPECTED_SHA=$(curl -sL "$RELEASE_API" | jq -r '.assets[] | select(.name=="Linux-Toulfih-1.0-arm64.tar.zst") | .digest' | sed 's/^sha256://')
     if [ -n "$EXPECTED_SHA" ]; then
         echo -e "${GREEN}[+] Expected SHA-256: $EXPECTED_SHA${NC}"
         CHECKSUM_ARG="--checksum=sha-256=$EXPECTED_SHA"
