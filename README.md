@@ -151,7 +151,9 @@ Linux Toulfih provides an automated installation script that simplifies the depl
 
 Open Termux and execute the following command:
 
+```bash
 curl -sL https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/install.sh | bash
+```
 
 The installation script automatically downloads and configures the Linux Toulfih environment.
 
@@ -165,7 +167,9 @@ For security, users are encouraged to review the installation script before exec
 
 After completing the installation, users can enter the Linux Toulfih terminal environment by executing:
 
+```bash
 toulfih
+```
 
 The command launches the Linux environment and provides access to the Debian terminal.
 
@@ -183,7 +187,9 @@ Linux Toulfih also provides a graphical desktop experience through XFCE.
 
 To launch the graphical environment, execute:
 
+```bash
 toulfih xfcf
+```
 
 After the startup process begins, open the Termux:X11 Android application.
 
@@ -249,15 +255,21 @@ Installation
 
 Download the ARM64 Debian package directly from the official Microsoft distribution server:
 
+```bash
 wget -O code-arm64.deb https://update.code.visualstudio.com/latest/linux-deb-arm64/stable
+```
 
 Verify the package architecture:
 
+```bash
 dpkg-deb -f code-arm64.deb Architecture
+```
 
 Install the downloaded package:
 
+```bash
 apt install ./code-arm64.deb
+```
 
 Launching the Application
 
@@ -265,11 +277,15 @@ Because Linux Toulfih runs through PRoot and the application is launched from a 
 
 Execute:
 
+```bash
 code --no-sandbox --user-data-dir=/tmp/vscode-data
+```
 
 To open a specific project directory:
 
+```bash
 code .
+```
 
 Test Result
 
@@ -295,11 +311,15 @@ Select the Linux ARM64 installer.
 
 After downloading the installer, navigate to its directory and grant execution permissions:
 
+```bash
 chmod +x burpsuite_linux_arm64_v2026_12_4.sh
+```
 
 Execute the installer:
 
+```bash
 ./burpsuite_linux_arm64_v2026_12_4.sh
+```
 
 Follow the installation instructions.
 
