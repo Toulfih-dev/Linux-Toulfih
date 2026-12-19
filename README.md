@@ -1,4 +1,5 @@
 Linux Toulfih
+![Linux Toulfih Desktop](https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/desktop.jpg)
 
 Layer 01 — Introduction
 
@@ -273,6 +274,7 @@ code .
 Test Result
 
 The application was successfully launched within the Linux Toulfih graphical environment.
+![Visual Studio Code](https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/vscode.jpg)
 
 https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/vscode.jpg
 
@@ -315,6 +317,7 @@ This configuration is relevant to environments where the browser sandbox cannot 
 Test Result
 
 Burp Suite Community Edition was successfully launched within Linux Toulfih.
+![Burp Suite](https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/burpsuite.jpg)
 
 The embedded browser and HTTP traffic interception functionality were tested.
 
@@ -350,6 +353,7 @@ Linux Toulfih is an evolving Linux distribution designed to provide a desktop Li
 This section documents the main challenges encountered during development, explains their current status, and outlines areas where further engineering work is required.
 
 4.2 Memory Consumption and Resource Management
+![Resource usage](https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/resources.jpg)
 
 Memory management has been one of the most difficult challenges throughout the development of Linux Toulfih.
 
