@@ -276,7 +276,6 @@ Test Result
 The application was successfully launched within the Linux Toulfih graphical environment.
 ![Visual Studio Code](https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/vscode.jpg)
 
-https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/vscode.jpg
 
 3.4 — Burp Suite Community Edition
 
@@ -321,7 +320,6 @@ Burp Suite Community Edition was successfully launched within Linux Toulfih.
 
 The embedded browser and HTTP traffic interception functionality were tested.
 
-https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/burpsuite.jpg
 3.5 — Application Testing Results
 
 The following table summarizes the documented tests.
@@ -365,7 +363,6 @@ Although changing a setting in Android Developer Options resolved the previously
 
 The objective is not simply to make the system launch successfully, but to achieve stable and efficient operation across a wider range of Android devices.
 
-https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/resources.jpg
 
 4.3 Graphical Session Stability
 
