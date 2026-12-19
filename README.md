@@ -1,11 +1,23 @@
 Linux Toulfih
+
+![Debian 13](https://img.shields.io/badge/Debian-13-red?style=flat-square)
+![ARM64](https://img.shields.io/badge/Architecture-ARM64-blue?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 ![Linux Toulfih Desktop](https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/desktop.jpg)
 
-Layer 01 — Introduction
+
+## Table of Contents
+
+- [Layer 01 — Introduction](#layer-01--introduction)
+- [Layer 02 — Installation & Deployment](#layer-02--installation--deployment)
+- [Layer 03 — Application Testing & Validation](#layer-03--application-testing--validation)
+- [Layer 04 — Known Issues, Limitations & Troubleshooting](#layer-04--known-issues-limitations--troubleshooting)
+- [License](#license)
+## Layer 01 — Introduction
 
 A Linux Environment Designed for Android
 
-1.1 — Project Overview
+### 1.1 — Project Overview
 
 Linux Toulfih is a Linux-based computing environment specifically designed to operate on Android devices.
 
@@ -15,7 +27,7 @@ Rather than requiring a traditional desktop computer, Linux Toulfih uses Android
 
 The project is designed to make Linux computing more accessible, portable, and practical on mobile hardware.
 
-1.2 — Project Vision
+### 1.2 — Project Vision
 
 The primary vision of Linux Toulfih is to expand the capabilities of Android devices by introducing a flexible Linux computing environment.
 
@@ -28,7 +40,7 @@ The project focuses on the following objectives:
 · Improving the usability of Linux environments on mobile hardware.
 · Reducing dependence on traditional desktop computers for selected computing tasks.
 
-1.3 — Core Philosophy
+### 1.3 — Core Philosophy
 
 Linux Toulfih is developed around four fundamental principles:
 
@@ -40,7 +52,7 @@ Efficiency: Considering the limited memory, processing power, and thermal capabi
 
 Extensibility: Allowing users to install applications, configure their environment, and expand its capabilities.
 
-1.4 — Technical Architecture
+### 1.4 — Technical Architecture
 
 Linux Toulfih operates through multiple software layers.
 
@@ -55,7 +67,7 @@ The general architecture consists of:
 These components work together to provide a Linux computing experience within Android.
 
 Important: Linux Toulfih does not replace the Android operating system or install an independent Linux kernel. It operates as a Linux user-space environment on top of Android.
-1.5 — Key Features
+### 1.5 — Key Features
 
 The project is intended to provide the following capabilities:
 
@@ -68,7 +80,7 @@ The project is intended to provide the following capabilities:
 
 Feature availability depends on the device hardware, software compatibility, and project version.
 
-1.6 — Target Audience
+### 1.6 — Target Audience
 
 Linux Toulfih is intended for Android users interested in exploring Linux computing.
 
@@ -81,7 +93,7 @@ Potential users include:
 · Technical researchers and experimenters.
 · Users who need selected desktop computing capabilities on mobile devices.
 
-1.7 — Project Limitations
+### 1.7 — Project Limitations
 
 Linux Toulfih operates within the limitations of the Android platform.
 
@@ -94,7 +106,7 @@ Users should be aware of the following:
 · Certain applications requiring direct kernel access, hardware drivers, or privileged operations may not function.
 · Compatibility varies between applications and Android versions.
 
-1.8 — Documentation Roadmap
+### 1.8 — Documentation Roadmap
 
 This documentation is organized into independent technical layers.
 
@@ -108,7 +120,7 @@ Linux Toulfih — Designed for Linux Computing on Android.
 
 ---
 
-Layer 02 — Installation & Deployment
+## Layer 02 — Installation & Deployment
 
 Linux Toulfih Installation Guide
 
@@ -116,7 +128,7 @@ This section describes the prerequisites and installation procedure for deployin
 
 The installation process uses Termux as the primary execution environment and does not require root access.
 
-2.1 — Prerequisites
+### 2.1 — Prerequisites
 
 Before installing Linux Toulfih, ensure that the following requirements are satisfied.
 
@@ -145,7 +157,7 @@ Enable this option by disabling child process restrictions.
 The exact location of this setting may vary depending on the Android device and manufacturer.
 
 6. Internet Connection and Storage — An active internet connection and sufficient available storage are required to download and deploy the Linux environment.
-2.2 — One-Command Installation
+### 2.2 — One-Command Installation
 
 Linux Toulfih provides an automated installation script that simplifies the deployment process.
 
@@ -163,7 +175,7 @@ For security, users are encouraged to review the installation script before exec
 
 ---
 
-2.3 — Terminal Environment
+### 2.3 — Terminal Environment
 
 After completing the installation, users can enter the Linux Toulfih terminal environment by executing:
 
@@ -181,7 +193,7 @@ At this point, the user can interact with the Linux environment through the comm
 
 ---
 
-2.4 — Graphical Desktop Environment
+### 2.4 — Graphical Desktop Environment
 
 Linux Toulfih also provides a graphical desktop experience through XFCE.
 
@@ -199,7 +211,7 @@ Note: The graphical environment requires Termux:X11 to be installed and availabl
 
 ---
 
-2.5 — Installation Completion
+### 2.5 — Installation Completion
 
 After completing the installation and launching the desired environment, Linux Toulfih is ready for use.
 
@@ -212,9 +224,9 @@ The next documentation layer introduces the system requirements, compatibility c
 
 ---
 
-Layer 03 — Application Testing & Validation
+## Layer 03 — Application Testing & Validation
 
-3.1 — Introduction
+### 3.1 — Introduction
 
 This section documents practical application compatibility tests performed within the Linux Toulfih environment.
 
@@ -229,7 +241,7 @@ The applications documented in this section include:
 
 All application screenshots included in this section must represent actual tests performed within Linux Toulfih.
 
-3.2 — Testing Environment
+### 3.2 — Testing Environment
 
 The documented application tests were performed using the following environment:
 
@@ -243,7 +255,7 @@ Graphical Server| Termux:X11
 Desktop Environment| XFCE
 
 Application compatibility may vary depending on device hardware, available memory, and software dependencies.
-3.3 — Visual Studio Code
+### 3.3 — Visual Studio Code
 
 Application Overview
 
@@ -293,7 +305,7 @@ The application was successfully launched within the Linux Toulfih graphical env
 ![Visual Studio Code](https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/vscode.jpg)
 
 
-3.4 — Burp Suite Community Edition
+### 3.4 — Burp Suite Community Edition
 
 Application Overview
 
@@ -340,7 +352,7 @@ Burp Suite Community Edition was successfully launched within Linux Toulfih.
 
 The embedded browser and HTTP traffic interception functionality were tested.
 
-3.5 — Application Testing Results
+### 3.5 — Application Testing Results
 
 The following table summarizes the documented tests.
 
@@ -352,7 +364,7 @@ These results demonstrate that selected ARM64 Linux desktop applications can ope
 
 The results do not imply universal compatibility with every Linux application.
 
-3.6 — Conclusion
+### 3.6 — Conclusion
 
 The tests presented in this section demonstrate the practical capabilities of Linux Toulfih beyond basic terminal operations.
 
@@ -362,15 +374,15 @@ Further application tests may be added as compatibility is evaluated and verifie
 
 ---
 
-Layer 04 — Known Issues, Limitations & Troubleshooting
+## Layer 04 — Known Issues, Limitations & Troubleshooting
 
-4.1 Introduction
+### 4.1 Introduction
 
 Linux Toulfih is an evolving Linux distribution designed to provide a desktop Linux environment on Android devices. Despite its progress and successful application testing, the project still faces several technical challenges related to memory management, system resources, package dependencies, and hardware compatibility.
 
 This section documents the main challenges encountered during development, explains their current status, and outlines areas where further engineering work is required.
 
-4.2 Memory Consumption and Resource Management
+### 4.2 Memory Consumption and Resource Management
 ![Resource usage](https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/resources.jpg)
 
 Memory management has been one of the most difficult challenges throughout the development of Linux Toulfih.
@@ -384,14 +396,14 @@ Although changing a setting in Android Developer Options resolved the previously
 The objective is not simply to make the system launch successfully, but to achieve stable and efficient operation across a wider range of Android devices.
 
 
-4.3 Graphical Session Stability
+### 4.3 Graphical Session Stability
 
 An earlier issue involved unexpected termination of the XFCE graphical session.
 
 After investigating the problem, changing a setting in Android Developer Options related to child process restrictions resolved the observed session crashes in the tested environment.
 
 This represents an important improvement in the project's stability. However, device-specific Android process-management behavior may still affect the experience on other devices.
-4.4 Package Dependencies and Distribution Size
+### 4.4 Package Dependencies and Distribution Size
 
 Linux Toulfih is relatively resource-intensive for a mobile environment, and its installed package set contributes to its overall storage requirements.
 
@@ -408,7 +420,7 @@ Therefore, the project must maintain a balance between:
 
 The goal is to identify a deeper solution through dependency optimization, resource management, and architectural improvements rather than simply removing packages.
 
-4.5 Architecture Compatibility
+### 4.5 Architecture Compatibility
 
 Currently, Linux Toulfih supports ARM64 (aarch64) devices.
 
@@ -416,7 +428,7 @@ Currently, Linux Toulfih supports ARM64 (aarch64) devices.
 
 Expanding architecture compatibility will require additional testing and adjustments to package availability, installation procedures, and application compatibility.
 
-4.6 PRoot and Android Environment Limitations
+### 4.6 PRoot and Android Environment Limitations
 
 Linux Toulfih operates in a PRoot-based userspace environment rather than running as an independent Linux operating system.
 
@@ -424,7 +436,7 @@ Consequently, certain capabilities are limited by Android and the underlying hos
 
 Some desktop environment warnings are also expected because services commonly available on a standard Linux system may not be present in the PRoot environment.
 
-4.7 Development Challenges and Community Contribution
+### 4.7 Development Challenges and Community Contribution
 
 Improving Linux Toulfih requires more than reducing its package count. The project needs a sustainable approach to memory optimization, dependency management, and compatibility.
 
@@ -432,7 +444,7 @@ Contributions from developers with experience in Linux distributions, Debian pac
 
 Developers interested in helping improve the project's architecture, reduce resource consumption, or investigate a more fundamental solution to its memory challenges are welcome to contribute.
 
-4.8 Current Development Priorities
+### 4.8 Current Development Priorities
 
 The following areas remain important development priorities:
 
@@ -443,7 +455,7 @@ The following areas remain important development priorities:
 5. Improving stability across different Android devices.
 6. Optimizing the graphical desktop environment for mobile hardware.
 
-4.9 Conclusion
+### 4.9 Conclusion
 
 Linux Toulfih has progressed from an experimental mobile Linux environment into a project capable of running a graphical desktop and selected desktop applications on Android.
 
