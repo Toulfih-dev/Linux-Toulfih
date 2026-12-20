@@ -200,7 +200,7 @@ Linux Toulfih also provides a graphical desktop experience through XFCE.
 To launch the graphical environment, execute:
 
 ```bash
-toulfih xfcf
+toulfih gui
 ```
 
 After the startup process begins, open the Termux:X11 Android application.
