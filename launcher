@@ -12,7 +12,7 @@ RED='\033[0;31m'
 CYAN='\033[0;36m'
 NC='\033[0m'
 
-if [ "$1" == "gui" ] || [ "$1" == "xfcf" ]; then
+if [ "$1" == "xfce" ] || [ "$1" == "gui" ]; then
     echo -e "${GREEN}[+] Starting Linux Toulfih GUI...${NC}"
     if ! command -v termux-x11 &> /dev/null; then
         echo -e "${RED}[!] Termux:X11 is not installed.${NC}"

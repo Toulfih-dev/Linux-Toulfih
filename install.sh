@@ -14,13 +14,13 @@ CYAN='\033[0;36m'
 NC='\033[0m'
 
 # Configuration
-ROOTFS_URL="https://github.com/Toulfih-dev/Linux-Toulfih/releases/download/v1.0/Linux-Toulfih-1.0-arm64.tar.zst"
+ROOTFS_URL="https://github.com/Toulfih-dev/Linux-Toulfih/releases/download/v1.1/Linux-Toulfih-1.1-arm64.tar.zst"
 ROOTFS_DIR="$PREFIX/var/lib/proot-distro/containers/debian/rootfs"
 TMP_DIR="$PREFIX/tmp/toulfih-install"
 ROOTFS_FILE="$TMP_DIR/rootfs.tar.zst"
 LAUNCHER_URL="https://raw.githubusercontent.com/Toulfih-dev/Linux-Toulfih/main/launcher"
 LAUNCHER_DEST="$PREFIX/bin/toulfih"
-RELEASE_API="https://api.github.com/repos/Toulfih-dev/Linux-Toulfih/releases/tags/v1.0"
+RELEASE_API="https://api.github.com/repos/Toulfih-dev/Linux-Toulfih/releases/tags/v1.1"
 
 echo -e "${GREEN}=== Linux Toulfih Installer v3.3 ===${NC}"
 
@@ -44,7 +44,7 @@ else
     echo -e "${CYAN}[+] Downloading RootFS (668 MB) with aria2...${NC}"
     echo -e "${CYAN}    Multi-connection download. Supports resume on interruption.${NC}"
 
-    EXPECTED_SHA=$(curl -sL "$RELEASE_API" | jq -r '.assets[] | select(.name=="Linux-Toulfih-1.0-arm64.tar.zst") | .digest' | sed 's/^sha256://')
+    EXPECTED_SHA=$(curl -sL "$RELEASE_API" | jq -r '.assets[] | select(.name=="Linux-Toulfih-1.1-arm64.tar.zst") | .digest' | sed 's/^sha256://')
     if [ -n "$EXPECTED_SHA" ]; then
         echo -e "${GREEN}[+] Expected SHA-256: $EXPECTED_SHA${NC}"
         CHECKSUM_ARG="--checksum=sha-256=$EXPECTED_SHA"
